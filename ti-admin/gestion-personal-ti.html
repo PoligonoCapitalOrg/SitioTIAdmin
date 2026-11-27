@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PC People & Tech — Gestión de Ingresos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --navy: #0f1b2d;
+        --navy-mid: #162236;
+        --navy-light: #1e3352;
+        --accent: #3b82f6;
+        --accent-light: #60a5fa;
+        --accent-glow: rgba(59, 130, 246, 0.15);
+        --teal: #0d9488;
+        --teal-light: #14b8a6;
+        --amber: #f59e0b;
+        --red: #ef4444;
+        --green: #22c55e;
+        --green-light: #4ade80;
+        --text-primary: #f0f4ff;
+        --text-secondary: #94a3b8;
+        --text-muted: #64748b;
+        --border: rgba(255, 255, 255, 0.07);
+        --border-light: rgba(255, 255, 255, 0.12);
+        --card-bg: rgba(255, 255, 255, 0.04);
+        --card-hover: rgba(255, 255, 255, 0.07);
+        --input-bg: rgba(255, 255, 255, 0.06);
+        --radius: 10px;
+        --radius-lg: 16px;
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--navy);
+        color: var(--text-primary);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ── TOP NAV ── */
+      .topnav {
+        background: var(--navy-mid);
+        border-bottom: 1px solid var(--border);
+        padding: 0 32px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .topnav-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.3px;
+      }
+      .topnav-brand .dot {
+        width: 28px;
+        height: 28px;
+        background: linear-gradient(135deg, var(--accent), var(--teal));
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .nav-tabs {
+        display: flex;
+        gap: 4px;
+      }
+      .nav-tab {
+        padding: 6px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        border: none;
+        color: var(--text-secondary);
+        background: transparent;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .nav-tab:hover {
+        background: var(--card-bg);
+        color: var(--text-primary);
+      }
+      .nav-tab.active {
+        background: var(--accent-glow);
+        color: var(--accent-light);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+      }
+      .nav-badge {
+        background: var(--accent);
+        color: #fff;
+        font-size: 10px;
+        padding: 1px 5px;
+        border-radius: 10px;
+        font-weight: 600;
+      }
+
+      /* ── SCREENS ── */
+      .screen {
+        display: none;
+        padding: 32px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .screen.active {
+        display: block;
+      }
+
+      /* ── PAGE HEADER ── */
+      .page-header {
+        margin-bottom: 28px;
+      }
+      .page-title {
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .page-title i {
+        color: var(--accent-light);
+        font-size: 20px;
+      }
+      .page-subtitle {
+        color: var(--text-secondary);
+        font-size: 14px;
+      }
+
+      /* ── CARDS ── */
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+      .card-title {
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--text-secondary);
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .card-title i {
+        color: var(--accent-light);
+      }
+
+      /* ── FORM GRID ── */
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .form-grid.three {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+      .form-grid.full {
+        grid-template-columns: 1fr;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .form-group.span2 {
+        grid-column: span 2;
+      }
+      .form-group.span3 {
+        grid-column: span 3;
+      }
+
+      label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        letter-spacing: 0.2px;
+      }
+      label .req {
+        color: var(--accent-light);
+        margin-left: 2px;
+      }
+
+      input[type="text"],
+      input[type="date"],
+      input[type="number"],
+      input[type="password"],
+      select,
+      textarea {
+        background: var(--input-bg);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius);
+        padding: 9px 12px;
+        color: var(--text-primary);
+        font-size: 13px;
+        font-family: "DM Sans", sans-serif;
+        transition: border-color 0.2s, background 0.2s;
+        width: 100%;
+        outline: none;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--accent);
+        background: rgba(59, 130, 246, 0.08);
+      }
+      select option {
+        background: var(--navy-mid);
+        color: var(--text-primary);
+      }
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      /* ── TOOL CONTROL SECTION ── */
+      .tools-section {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+      .tools-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+      .tools-title {
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .tools-title i {
+        color: var(--amber);
+      }
+
+      .tools-legend {
+        display: flex;
+        gap: 16px;
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+      .legend-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 4px;
+      }
+
+      .tools-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .tool-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+      }
+      .tool-item:hover {
+        background: var(--card-hover);
+        border-color: var(--border-light);
+      }
+      .tool-item.selected {
+        background: rgba(59, 130, 246, 0.1);
+        border-color: rgba(59, 130, 246, 0.4);
+      }
+      .tool-item.unavailable {
+        background: rgba(239, 68, 68, 0.05);
+        border-color: rgba(239, 68, 68, 0.2);
+        opacity: 0.75;
+      }
+      .tool-item.unavailable.selected {
+        background: rgba(239, 68, 68, 0.1);
+        border-color: rgba(239, 68, 68, 0.4);
+      }
+
+      .tool-checkbox {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        border: 1.5px solid var(--border-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.2s;
+      }
+      .tool-item.selected .tool-checkbox {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .tool-item.selected .tool-checkbox::after {
+        content: "✓";
+        font-size: 10px;
+        color: #fff;
+        font-weight: 700;
+      }
+      .tool-item.unavailable .tool-checkbox {
+        background: transparent;
+        border-color: var(--red);
+      }
+      .tool-item.unavailable.selected .tool-checkbox {
+        background: rgba(239, 68, 68, 0.3);
+        border-color: var(--red);
+      }
+
+      .tool-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .tool-name {
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .tool-status {
+        font-size: 10px;
+        margin-top: 2px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+      }
+      .status-dot.ok {
+        background: var(--green);
+      }
+      .status-dot.low {
+        background: var(--amber);
+      }
+      .status-dot.none {
+        background: var(--red);
+      }
+
+      .status-tag {
+        font-size: 10px;
+        padding: 2px 7px;
+        border-radius: 6px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+      }
+      .tag-available {
+        background: rgba(34, 197, 94, 0.15);
+        color: var(--green-light);
+      }
+      .tag-low {
+        background: rgba(245, 158, 11, 0.15);
+        color: var(--amber);
+      }
+      .tag-unavailable {
+        background: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+      }
+      .tag-required {
+        background: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+      }
+
+      /* ── SOFTWARE ADICIONAL ── */
+      .software-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 10px;
+      }
+      .software-chip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+      .software-chip:hover {
+        background: var(--card-hover);
+        border-color: var(--border-light);
+      }
+      .software-chip.selected {
+        background: rgba(13, 148, 136, 0.12);
+        border-color: rgba(13, 148, 136, 0.4);
+        color: var(--teal-light);
+      }
+      .software-chip .chip-check {
+        width: 14px;
+        height: 14px;
+        border: 1.5px solid var(--border-light);
+        border-radius: 3px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 9px;
+        flex-shrink: 0;
+      }
+      .software-chip.selected .chip-check {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: #fff;
+      }
+
+      /* ── SUMMARY BAR ── */
+      .summary-bar {
+        background: rgba(59, 130, 246, 0.08);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        border-radius: var(--radius);
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 13px;
+        margin-top: 14px;
+      }
+      .summary-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .summary-num {
+        font-size: 18px;
+        font-weight: 600;
+        font-family: "DM Mono", monospace;
+        line-height: 1;
+      }
+      .summary-label {
+        color: var(--text-secondary);
+        font-size: 11px;
+      }
+      .divider-v {
+        width: 1px;
+        height: 28px;
+        background: var(--border-light);
+      }
+
+      /* ── WARNING BOX ── */
+      .warning-box {
+        background: rgba(239, 68, 68, 0.08);
+        border: 1px solid rgba(239, 68, 68, 0.25);
+        border-radius: var(--radius);
+        padding: 12px 16px;
+        font-size: 13px;
+        color: #fca5a5;
+        margin-top: 12px;
+        display: none;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .warning-box.show {
+        display: flex;
+      }
+      .warning-box i {
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      /* ── BTNS ── */
+      .btn-row {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        margin-top: 24px;
+      }
+      .btn {
+        padding: 9px 20px;
+        border-radius: var(--radius);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: all 0.18s;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-family: "DM Sans", sans-serif;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: #2563eb;
+        transform: translateY(-1px);
+      }
+      .btn-secondary {
+        background: var(--card-bg);
+        color: var(--text-secondary);
+        border: 1px solid var(--border-light);
+      }
+      .btn-secondary:hover {
+        background: var(--card-hover);
+        color: var(--text-primary);
+      }
+      .btn-teal {
+        background: var(--teal);
+        color: #fff;
+      }
+      .btn-teal:hover {
+        background: #0f766e;
+        transform: translateY(-1px);
+      }
+      .btn-amber {
+        background: var(--amber);
+        color: #1a0f00;
+        font-weight: 700;
+      }
+      .btn-amber:hover {
+        background: #d97706;
+      }
+      .btn-danger {
+        background: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+      }
+
+      /* ── TABLE (SCREEN 2) ── */
+      .table-wrap {
+        overflow-x: auto;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      thead tr {
+        background: rgba(255, 255, 255, 0.04);
+      }
+      th {
+        text-align: left;
+        padding: 11px 14px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--text-muted);
+        white-space: nowrap;
+        border-bottom: 1px solid var(--border);
+      }
+      td {
+        padding: 12px 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        vertical-align: middle;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tr:hover td {
+        background: var(--card-hover);
+      }
+
+      .badge {
+        font-size: 11px;
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .badge-green {
+        background: rgba(34, 197, 94, 0.15);
+        color: var(--green-light);
+      }
+      .badge-amber {
+        background: rgba(245, 158, 11, 0.15);
+        color: var(--amber);
+      }
+      .badge-red {
+        background: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+      }
+      .badge-blue {
+        background: rgba(59, 130, 246, 0.15);
+        color: var(--accent-light);
+      }
+      .badge-gray {
+        background: rgba(148, 163, 184, 0.15);
+        color: var(--text-secondary);
+      }
+
+      /* ── ASSIGN MODAL ── */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 200;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(4px);
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal {
+        background: var(--navy-mid);
+        border: 1px solid var(--border-light);
+        border-radius: 18px;
+        padding: 28px;
+        width: 90%;
+        max-width: 680px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: var(--shadow);
+        animation: slideUp 0.25s ease;
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 22px;
+      }
+      .modal-title {
+        font-size: 17px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .modal-title i {
+        color: var(--accent-light);
+      }
+      .btn-close {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: 18px;
+        padding: 4px;
+        border-radius: 6px;
+        transition: all 0.2s;
+      }
+      .btn-close:hover {
+        color: var(--text-primary);
+        background: var(--card-hover);
+      }
+
+      /* ── ASSIGN EQUIP CARD ── */
+      .equip-suggestion {
+        background: rgba(59, 130, 246, 0.06);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        border-radius: var(--radius);
+        padding: 14px;
+        margin-bottom: 18px;
+        font-size: 13px;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .equip-suggestion i {
+        color: var(--accent-light);
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      /* ── EQUIP ITEM ROWS ── */
+      .equip-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .equip-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .equip-row:hover {
+        background: var(--card-hover);
+        border-color: var(--border-light);
+      }
+      .equip-row.selected-equip {
+        background: rgba(59, 130, 246, 0.1);
+        border-color: rgba(59, 130, 246, 0.4);
+      }
+      .equip-radio {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid var(--border-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.2s;
+      }
+      .equip-row.selected-equip .equip-radio {
+        border-color: var(--accent);
+      }
+      .equip-row.selected-equip .equip-radio::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .equip-details {
+        flex: 1;
+      }
+      .equip-name {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 3px;
+      }
+      .equip-specs {
+        font-size: 11px;
+        color: var(--text-secondary);
+      }
+
+      /* ── SCREEN 3 EQUIP FORM ── */
+      .vida-display {
+        background: var(--input-bg);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius);
+        padding: 9px 12px;
+        font-size: 13px;
+        color: var(--text-primary);
+        font-family: "DM Mono", monospace;
+      }
+
+      /* password field */
+      .pass-wrap {
+        position: relative;
+      }
+      .pass-wrap input {
+        padding-right: 36px;
+      }
+      .toggle-pass {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: 14px;
+        transition: color 0.2s;
+      }
+      .toggle-pass:hover {
+        color: var(--text-primary);
+      }
+
+      /* ── TOAST ── */
+      .toast {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        background: var(--navy-mid);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius);
+        padding: 12px 18px;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: var(--shadow);
+        z-index: 300;
+        transform: translateY(60px);
+        opacity: 0;
+        transition: all 0.3s;
+      }
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .toast.success i {
+        color: var(--green);
+      }
+      .toast.info i {
+        color: var(--accent-light);
+      }
+
+      /* ── UTIL ── */
+      .sep {
+        height: 1px;
+        background: var(--border);
+        margin: 24px 0;
+      }
+      .inline-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .text-muted {
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+      .mono {
+        font-family: "DM Mono", monospace;
+      }
+
+      /* ── VIDA UTIL BAR ── */
+      .vida-bar-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 6px;
+      }
+      .vida-bar {
+        flex: 1;
+        height: 6px;
+        background: var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .vida-bar-fill {
+        height: 100%;
+        border-radius: 10px;
+        transition: width 0.3s;
+        background: var(--green);
+      }
+      .vida-year-label {
+        font-size: 12px;
+        color: var(--text-secondary);
+        min-width: 40px;
+        font-family: "DM Mono", monospace;
+      }
+
+      /* scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border-light);
+        border-radius: 10px;
+      }
+
+      @media (max-width: 700px) {
+        .form-grid,
+        .form-grid.three {
+          grid-template-columns: 1fr;
+        }
+        .form-group.span2,
+        .form-group.span3 {
+          grid-column: span 1;
+        }
+        .screen {
+          padding: 16px;
+        }
+        .topnav {
+          padding: 0 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TOP NAV -->
+    <nav class="topnav">
+      <div class="topnav-brand">
+        <div class="dot">PC</div>
+        People & Tech
+      </div>
+      <div class="nav-tabs">
+        <button
+          class="nav-tab active"
+          onclick="showScreen('screen-rh')"
+          id="tab-rh"
+        >
+          <i class="fa-solid fa-user-plus"></i> Talento Humano
+        </button>
+        <button class="nav-tab" onclick="showScreen('screen-ti')" id="tab-ti">
+          <i class="fa-solid fa-laptop"></i> Inventario TI
+          <span class="nav-badge" id="ti-badge">3</span>
+        </button>
+        <button
+          class="nav-tab"
+          onclick="showScreen('screen-equip')"
+          id="tab-equip"
+        >
+          <i class="fa-solid fa-server"></i> Ficha de Equipo
+        </button>
+      </div>
+    </nav>
+
+    <!-- ══════════════════════════════
+     SCREEN 1: TALENTO HUMANO
+═══════════════════════════════ -->
+    <div class="screen active" id="screen-rh">
+      <div class="page-header">
+        <div class="page-title">
+          <i class="fa-solid fa-user-plus"></i> Gestión de Ingreso de Personal
+        </div>
+        <div class="page-subtitle">
+          Registro y control de nuevas altas — Área de Talento Humano
+        </div>
+      </div>
+
+      <!-- DATOS GENERALES -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fa-solid fa-id-card"></i> Datos Generales de la Vacante
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nombre de la Vacante <span class="req">*</span></label>
+            <input
+              type="text"
+              id="rh-vacante"
+              placeholder="Ej. Analista de Operaciones"
+            />
+          </div>
+          <div class="form-group">
+            <label>Empresa <span class="req">*</span></label>
+            <select id="rh-empresa">
+              <option value="">Seleccionar empresa</option>
+              <option>PC Hotels</option>
+              <option>PC Corporativo</option>
+              <option>PC Servicios</option>
+              <option>PC Operaciones</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Puesto / Área <span class="req">*</span></label>
+            <select id="rh-puesto" onchange="cargarHerramientas()">
+              <option value="">Seleccionar puesto</option>
+              <option value="recepcion">Recepcionista / Front Desk</option>
+              <option value="contabilidad">Contador / Finanzas</option>
+              <option value="rh">Analista de RRHH</option>
+              <option value="ti">Soporte TI</option>
+              <option value="operaciones">Coordinador de Operaciones</option>
+              <option value="ventas">Ejecutivo de Ventas</option>
+              <option value="gerencia">Gerente / Dirección</option>
+              <option value="administrativo">Administrativo General</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Fecha de Ingreso <span class="req">*</span></label>
+            <input type="date" id="rh-fecha" />
+          </div>
+          <div class="form-group">
+            <label>Nombre Completo del Colaborador</label>
+            <input
+              type="text"
+              id="rh-nombre"
+              placeholder="Nombre del nuevo ingreso"
+            />
+          </div>
+          <div class="form-group">
+            <label>Correo Corporativo</label>
+            <input
+              type="text"
+              id="rh-correo"
+              placeholder="usuario@empresa.com"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- HERRAMIENTAS -->
+      <div class="tools-section" id="tools-block" style="display: none">
+        <div class="tools-header">
+          <div class="tools-title">
+            <i class="fa-solid fa-toolbox"></i> Herramientas Requeridas por
+            Puesto
+          </div>
+          <div class="tools-legend">
+            <span
+              ><span class="legend-dot" style="background: var(--green)"></span
+              >Disponible</span
+            >
+            <span
+              ><span class="legend-dot" style="background: var(--amber)"></span
+              >Stock bajo</span
+            >
+            <span
+              ><span class="legend-dot" style="background: var(--red)"></span
+              >Sin disponibilidad</span
+            >
+          </div>
+        </div>
+        <div class="tools-grid" id="tools-grid"></div>
+
+        <div class="warning-box" id="tools-warning">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div>
+            <strong>Herramientas sin disponibilidad seleccionadas.</strong>
+            <span id="tools-warning-text"></span> Se generará una solicitud de
+            adquisición al área de TI.
+          </div>
+        </div>
+
+        <div class="summary-bar">
+          <div class="summary-item">
+            <div>
+              <div class="summary-num" id="sum-total">0</div>
+              <div class="summary-label">Herramientas requeridas</div>
+            </div>
+          </div>
+          <div class="divider-v"></div>
+          <div class="summary-item">
+            <div>
+              <div
+                class="summary-num"
+                style="color: var(--green-light)"
+                id="sum-ok"
+              >
+                0
+              </div>
+              <div class="summary-label">Con disponibilidad</div>
+            </div>
+          </div>
+          <div class="divider-v"></div>
+          <div class="summary-item">
+            <div>
+              <div class="summary-num" style="color: var(--amber)" id="sum-low">
+                0
+              </div>
+              <div class="summary-label">Stock bajo</div>
+            </div>
+          </div>
+          <div class="divider-v"></div>
+          <div class="summary-item">
+            <div>
+              <div class="summary-num" style="color: #f87171" id="sum-none">
+                0
+              </div>
+              <div class="summary-label">Sin disponibilidad</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOFTWARE ADICIONAL -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fa-solid fa-floppy-disk"></i> Software Adicional Requerido
+        </div>
+        <div class="software-grid" id="software-grid">
+          <div class="software-chip" onclick="toggleSoftware(this,'office')">
+            <div class="chip-check">✓</div>
+            <span
+              ><i
+                class="fa-solid fa-file-word"
+                style="color: #2563eb; margin-right: 5px"
+              ></i
+              >Paquetería Office</span
+            >
+          </div>
+          <div class="software-chip" onclick="toggleSoftware(this,'bizagi')">
+            <div class="chip-check">✓</div>
+            <span
+              ><i
+                class="fa-solid fa-diagram-project"
+                style="color: #8b5cf6; margin-right: 5px"
+              ></i
+              >BizAgi Modeler</span
+            >
+          </div>
+          <div class="software-chip" onclick="toggleSoftware(this,'contpaq')">
+            <div class="chip-check">✓</div>
+            <span
+              ><i
+                class="fa-solid fa-calculator"
+                style="color: #16a34a; margin-right: 5px"
+              ></i
+              >CONTPAQi</span
+            >
+          </div>
+          <div
+            class="software-chip"
+            onclick="toggleSoftware(this,'business-central')"
+          >
+            <div class="chip-check">✓</div>
+            <span
+              ><i
+                class="fa-solid fa-building"
+                style="color: #0891b2; margin-right: 5px"
+              ></i
+              >Business Central</span
+            >
+          </div>
+          <div class="software-chip" onclick="toggleSoftware(this,'mews')">
+            <div class="chip-check">✓</div>
+            <span
+              ><i
+                class="fa-solid fa-hotel"
+                style="color: #d97706; margin-right: 5px"
+              ></i
+              >Mews PMS</span
+            >
+          </div>
+          <div class="software-chip" onclick="toggleSoftware(this,'otro')">
+            <div class="chip-check">✓</div>
+            <span
+              ><i
+                class="fa-solid fa-plus-circle"
+                style="color: #94a3b8; margin-right: 5px"
+              ></i
+              >Otro / Especificar</span
+            >
+          </div>
+        </div>
+        <div
+          class="form-group"
+          style="margin-top: 14px; display: none"
+          id="otro-software-wrap"
+        >
+          <label>Especificar otro software</label>
+          <input
+            type="text"
+            id="otro-software"
+            placeholder="Nombre del software adicional..."
+          />
+        </div>
+      </div>
+
+      <!-- OBSERVACIONES -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fa-solid fa-note-sticky"></i> Observaciones
+        </div>
+        <div class="form-group">
+          <textarea
+            id="rh-obs"
+            placeholder="Indicaciones especiales para TI u observaciones del área de Talento…"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="limpiarForm()">
+          <i class="fa-solid fa-rotate-left"></i> Limpiar
+        </button>
+        <button class="btn btn-teal" onclick="enviarATI()">
+          <i class="fa-solid fa-paper-plane"></i> Enviar a TI
+        </button>
+        <button class="btn btn-primary" onclick="guardarSolicitud()">
+          <i class="fa-solid fa-floppy-disk"></i> Guardar Solicitud
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+     SCREEN 2: INVENTARIO TI
+═══════════════════════════════ -->
+    <div class="screen" id="screen-ti">
+      <div class="page-header">
+        <div class="page-title">
+          <i class="fa-solid fa-laptop"></i> Inventario de Equipos — TI
+        </div>
+        <div class="page-subtitle">
+          Validación, preselección y asignación de equipos por puesto operativo
+        </div>
+      </div>
+
+      <!-- RESUMEN TI -->
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+          gap: 12px;
+          margin-bottom: 24px;
+        "
+      >
+        <div
+          class="card"
+          style="margin-bottom: 0; text-align: center; padding: 16px"
+        >
+          <div
+            style="
+              font-size: 11px;
+              color: var(--text-muted);
+              text-transform: uppercase;
+              letter-spacing: 0.6px;
+              margin-bottom: 6px;
+            "
+          >
+            Total equipos
+          </div>
+          <div
+            style="
+              font-size: 28px;
+              font-weight: 600;
+              font-family: 'DM Mono', monospace;
+              color: var(--accent-light);
+            "
+          >
+            7
+          </div>
+        </div>
+        <div
+          class="card"
+          style="margin-bottom: 0; text-align: center; padding: 16px"
+        >
+          <div
+            style="
+              font-size: 11px;
+              color: var(--text-muted);
+              text-transform: uppercase;
+              letter-spacing: 0.6px;
+              margin-bottom: 6px;
+            "
+          >
+            Disponibles
+          </div>
+          <div
+            style="
+              font-size: 28px;
+              font-weight: 600;
+              font-family: 'DM Mono', monospace;
+              color: var(--green-light);
+            "
+          >
+            4
+          </div>
+        </div>
+        <div
+          class="card"
+          style="margin-bottom: 0; text-align: center; padding: 16px"
+        >
+          <div
+            style="
+              font-size: 11px;
+              color: var(--text-muted);
+              text-transform: uppercase;
+              letter-spacing: 0.6px;
+              margin-bottom: 6px;
+            "
+          >
+            Asignados
+          </div>
+          <div
+            style="
+              font-size: 28px;
+              font-weight: 600;
+              font-family: 'DM Mono', monospace;
+              color: var(--amber);
+            "
+          >
+            3
+          </div>
+        </div>
+        <div
+          class="card"
+          style="margin-bottom: 0; text-align: center; padding: 16px"
+        >
+          <div
+            style="
+              font-size: 11px;
+              color: var(--text-muted);
+              text-transform: uppercase;
+              letter-spacing: 0.6px;
+              margin-bottom: 6px;
+            "
+          >
+            Solicitudes
+          </div>
+          <div
+            style="
+              font-size: 28px;
+              font-weight: 600;
+              font-family: 'DM Mono', monospace;
+              color: #f87171;
+            "
+            id="ti-sol-count"
+          >
+            3
+          </div>
+        </div>
+      </div>
+
+      <!-- SOLICITUDES PENDIENTES -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fa-solid fa-inbox"></i> Solicitudes Pendientes de TH
+        </div>
+        <div class="table-wrap">
+          <table id="ti-solicitudes-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Colaborador</th>
+                <th>Puesto</th>
+                <th>Empresa</th>
+                <th>Ingreso</th>
+                <th>Equipo sugerido</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="ti-solicitudes-body">
+              <tr>
+                <td class="mono" style="color: var(--text-muted)">#001</td>
+                <td><strong>María López Hernández</strong></td>
+                <td><span class="badge badge-blue">Recepcionista</span></td>
+                <td>PC Hotels</td>
+                <td>15/06/2025</td>
+                <td><span class="badge badge-gray">Laptop Básica</span></td>
+                <td>
+                  <span class="badge badge-amber"
+                    ><i class="fa-solid fa-clock"></i> Pendiente</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="padding: 6px 12px; font-size: 12px"
+                    onclick="abrirAsignacion('María López Hernández','Recepcionista','recepcion')"
+                  >
+                    <i class="fa-solid fa-desktop"></i> Asignar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono" style="color: var(--text-muted)">#002</td>
+                <td><strong>Carlos Mendoza Ruiz</strong></td>
+                <td><span class="badge badge-blue">Contador</span></td>
+                <td>PC Corporativo</td>
+                <td>18/06/2025</td>
+                <td><span class="badge badge-gray">Laptop Media</span></td>
+                <td>
+                  <span class="badge badge-amber"
+                    ><i class="fa-solid fa-clock"></i> Pendiente</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="padding: 6px 12px; font-size: 12px"
+                    onclick="abrirAsignacion('Carlos Mendoza Ruiz','Contador','contabilidad')"
+                  >
+                    <i class="fa-solid fa-desktop"></i> Asignar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono" style="color: var(--text-muted)">#003</td>
+                <td><strong>Ana Torres Vargas</strong></td>
+                <td><span class="badge badge-blue">Soporte TI</span></td>
+                <td>PC Servicios</td>
+                <td>20/06/2025</td>
+                <td><span class="badge badge-gray">Laptop Alta Gama</span></td>
+                <td>
+                  <span class="badge badge-amber"
+                    ><i class="fa-solid fa-clock"></i> Pendiente</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="padding: 6px 12px; font-size: 12px"
+                    onclick="abrirAsignacion('Ana Torres Vargas','Soporte TI','ti')"
+                  >
+                    <i class="fa-solid fa-desktop"></i> Asignar
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INVENTARIO COMPLETO -->
+      <div class="card">
+        <div class="card-title" style="justify-content: space-between">
+          <span
+            ><i class="fa-solid fa-list-check"></i> Inventario Completo de
+            Equipos</span
+          >
+          <button
+            class="btn btn-teal"
+            style="padding: 6px 14px; font-size: 12px"
+            onclick="showScreen('screen-equip')"
+          >
+            <i class="fa-solid fa-plus"></i> Nuevo Equipo
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>N/S</th>
+                <th>Marca / Modelo</th>
+                <th>RAM</th>
+                <th>ROM</th>
+                <th>Procesador</th>
+                <th>S.O.</th>
+                <th>Vida útil</th>
+                <th>Asignado a</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="inventario-body">
+              <!-- rows inserted by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+     SCREEN 3: FICHA DE EQUIPO
+═══════════════════════════════ -->
+    <div class="screen" id="screen-equip">
+      <div class="page-header">
+        <div class="page-title">
+          <i class="fa-solid fa-server"></i> Ficha de Equipo
+        </div>
+        <div class="page-subtitle">
+          Registro y características del equipo de cómputo
+        </div>
+      </div>
+
+      <!-- IDENTIFICACIÓN -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fa-solid fa-tag"></i> Identificación del Equipo
+        </div>
+        <div class="form-grid three">
+          <div class="form-group">
+            <label>Marca <span class="req">*</span></label>
+            <select id="eq-marca">
+              <option value="">Seleccionar</option>
+              <option>Dell</option>
+              <option>HP</option>
+              <option>Lenovo</option>
+              <option>Apple</option>
+              <option>Asus</option>
+              <option>Acer</option>
+              <option>Microsoft Surface</option>
+              <option>Otra</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Modelo <span class="req">*</span></label>
+            <input type="text" id="eq-modelo" placeholder="Ej. Latitude 5530" />
+          </div>
+          <div class="form-group">
+            <label>Número de Serie <span class="req">*</span></label>
+            <input
+              type="text"
+              id="eq-serie"
+              placeholder="SN-XXXXXXXX"
+              class="mono"
+            />
+          </div>
+          <div class="form-group">
+            <label>Fecha de Compra</label>
+            <input type="date" id="eq-fecha-compra" />
+          </div>
+          <div class="form-group">
+            <label>Empresa <span class="req">*</span></label>
+            <select id="eq-empresa">
+              <option value="">Seleccionar empresa</option>
+              <option>PC Hotels</option>
+              <option>PC Corporativo</option>
+              <option>PC Servicios</option>
+              <option>PC Operaciones</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Sistema Operativo</label>
+            <select id="eq-so">
+              <option value="">Seleccionar</option>
+              <option>Windows 11 Pro</option>
+              <option>Windows 11 Home</option>
+              <option>Windows 10 Pro</option>
+              <option>macOS Sonoma</option>
+              <option>macOS Ventura</option>
+              <option>Ubuntu 22.04</option>
+              <option>Otro</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPECS -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fa-solid fa-microchip"></i> Especificaciones Técnicas
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Procesador</label>
+            <input
+              type="text"
+              id="eq-cpu"
+              placeholder="Ej. Intel Core i7-1255U"
+            />
+          </div>
+          <div class="form-group">
+            <label>RAM (GB)</label>
+            <select id="eq-ram">
+              <option value="">Seleccionar</option>
+              <option>4 GB</option>
+              <option>8 GB</option>
+              <option>16 GB</option>
+              <option>32 GB</option>
+              <option>64 GB</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Almacenamiento / ROM</label>
+            <select id="eq-rom">
+              <option value="">Seleccionar</option>
+              <option>128 GB SSD</option>
+              <option>256 GB SSD</option>
+              <option>512 GB SSD</option>
+              <option>1 TB SSD</option>
+              <option>1 TB HDD</option>
+              <option>2 TB HDD</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tarjeta Gráfica</label>
+            <input
+              type="text"
+              id="eq-gpu"
+              placeholder="Ej. Intel Iris Xe / Integrada"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- VIDA ÚTIL Y SEGURIDAD -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fa-solid fa-shield-halved"></i> Ciclo de Vida y Seguridad
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label
+              >Vida Útil del Equipo (años) <span class="req">*</span></label
+            >
+            <input
+              type="number"
+              id="eq-vida"
+              min="1"
+              max="10"
+              placeholder="Ej. 4"
+              oninput="actualizarVida()"
+            />
+            <div class="vida-bar-wrap" id="vida-bar-wrap" style="display: none">
+              <div class="vida-bar">
+                <div class="vida-bar-fill" id="vida-bar-fill"></div>
+              </div>
+              <span class="vida-year-label" id="vida-label"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Estado del Equipo</label>
+            <select id="eq-estado">
+              <option value="nuevo">Nuevo</option>
+              <option value="bueno">Bueno</option>
+              <option value="regular">Regular</option>
+              <option value="mantenimiento">En mantenimiento</option>
+              <option value="baja">Baja</option>
+            </select>
+          </div>
+          <div class="form-group span2">
+            <label>Contraseña del Equipo</label>
+            <div class="pass-wrap">
+              <input
+                type="password"
+                id="eq-pass"
+                placeholder="••••••••"
+                class="mono"
+              />
+              <button
+                class="toggle-pass"
+                onclick="togglePassword()"
+                type="button"
+              >
+                <i class="fa-solid fa-eye" id="pass-icon"></i>
+              </button>
+            </div>
+            <span class="text-muted" style="margin-top: 4px"
+              ><i class="fa-solid fa-lock" style="font-size: 10px"></i>
+              Información cifrada — solo visible para TI</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- ASIGNACIÓN -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fa-solid fa-user-check"></i> Asignación
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Asignado a (colaborador)</label>
+            <input
+              type="text"
+              id="eq-asignado"
+              placeholder="Nombre completo del colaborador"
+            />
+          </div>
+          <div class="form-group">
+            <label>Fecha de Asignación</label>
+            <input type="date" id="eq-fecha-asignacion" />
+          </div>
+          <div class="form-group span2">
+            <label>Notas de asignación</label>
+            <textarea
+              id="eq-notas"
+              placeholder="Accesorios entregados, observaciones especiales, periféricos incluidos…"
+              style="min-height: 60px"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="showScreen('screen-ti')">
+          <i class="fa-solid fa-arrow-left"></i> Volver a TI
+        </button>
+        <button class="btn btn-secondary" onclick="limpiarEquipo()">
+          <i class="fa-solid fa-rotate-left"></i> Limpiar
+        </button>
+        <button class="btn btn-primary" onclick="guardarEquipo()">
+          <i class="fa-solid fa-floppy-disk"></i> Guardar Equipo
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+     MODAL: ASIGNACIÓN DE EQUIPO
+═══════════════════════════════ -->
+    <div class="modal-overlay" id="modal-asignacion">
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-title">
+            <i class="fa-solid fa-computer"></i> Asignación de Equipo
+          </div>
+          <button class="btn-close" onclick="cerrarModal()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div
+          style="
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+          "
+        >
+          Colaborador:
+          <strong id="modal-nombre" style="color: var(--text-primary)"></strong>
+          &nbsp;·&nbsp; Puesto:
+          <strong id="modal-puesto" style="color: var(--accent-light)"></strong>
+        </div>
+
+        <div class="equip-suggestion" id="modal-sugerencia">
+          <i class="fa-solid fa-lightbulb"></i>
+          <div id="modal-sugerencia-texto"></div>
+        </div>
+
+        <div
+          style="
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+          "
+        >
+          Equipos disponibles
+        </div>
+        <div class="equip-list" id="modal-equip-list"></div>
+
+        <div class="sep"></div>
+
+        <div class="form-grid" style="margin-bottom: 16px">
+          <div class="form-group">
+            <label>Fecha de entrega</label>
+            <input type="date" id="modal-fecha" />
+          </div>
+          <div class="form-group">
+            <label>Accesorios entregados</label>
+            <input
+              type="text"
+              id="modal-accesorios"
+              placeholder="Mouse, cargador, mochila…"
+            />
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top: 0">
+          <button class="btn btn-secondary" onclick="cerrarModal()">
+            Cancelar
+          </button>
+          <button class="btn btn-primary" onclick="confirmarAsignacion()">
+            <i class="fa-solid fa-check"></i> Confirmar Asignación
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+      <i class="fa-solid fa-circle-check"></i><span id="toast-msg"></span>
+    </div>
+
+    <script>
+      // ─────────────────────────────────────────────
+      //  DATA
+      // ─────────────────────────────────────────────
+      const HERRAMIENTAS_POR_PUESTO = {
+        recepcion: [
+          { nombre: "Mews PMS", stock: "ok" },
+          { nombre: "Office Suite", stock: "ok" },
+          { nombre: "Impresora fiscal", stock: "low" },
+          { nombre: "Scanner", stock: "ok" },
+          { nombre: "Outlook / Email", stock: "ok" },
+          { nombre: "Teams / Comunicación", stock: "ok" },
+        ],
+        contabilidad: [
+          { nombre: "CONTPAQi Contabilidad", stock: "none" },
+          { nombre: "Business Central", stock: "low" },
+          { nombre: "Excel Avanzado", stock: "ok" },
+          { nombre: "Office Suite", stock: "ok" },
+          { nombre: "Adobe Acrobat", stock: "ok" },
+          { nombre: "Portal SAT", stock: "ok" },
+        ],
+        rh: [
+          { nombre: "CONTPAQi Nómina", stock: "low" },
+          { nombre: "Office Suite", stock: "ok" },
+          { nombre: "Teams / Comunicación", stock: "ok" },
+          { nombre: "Outlook / Email", stock: "ok" },
+          { nombre: "Business Central", stock: "low" },
+          { nombre: "Firma electrónica SAT", stock: "ok" },
+        ],
+        ti: [
+          { nombre: "Visual Studio Code", stock: "ok" },
+          { nombre: "TeamViewer / AnyDesk", stock: "ok" },
+          { nombre: "Antivirus Corporativo", stock: "low" },
+          { nombre: "Active Directory", stock: "ok" },
+          { nombre: "SCCM / Gestión remota", stock: "none" },
+          { nombre: "Backup Tools", stock: "ok" },
+        ],
+        operaciones: [
+          { nombre: "Business Central", stock: "ok" },
+          { nombre: "BizAgi Modeler", stock: "ok" },
+          { nombre: "Office Suite", stock: "ok" },
+          { nombre: "Mews PMS", stock: "ok" },
+          { nombre: "Teams / Comunicación", stock: "ok" },
+          { nombre: "Power BI", stock: "low" },
+        ],
+        ventas: [
+          { nombre: "CRM / Salesforce", stock: "none" },
+          { nombre: "Office Suite", stock: "ok" },
+          { nombre: "Outlook / Email", stock: "ok" },
+          { nombre: "Teams / Comunicación", stock: "ok" },
+          { nombre: "Power BI", stock: "low" },
+        ],
+        gerencia: [
+          { nombre: "Business Central", stock: "ok" },
+          { nombre: "Power BI", stock: "ok" },
+          { nombre: "Office Suite", stock: "ok" },
+          { nombre: "Teams / Comunicación", stock: "ok" },
+          { nombre: "Adobe Acrobat Pro", stock: "low" },
+          { nombre: "Zoom / Videoconferencia", stock: "ok" },
+        ],
+        administrativo: [
+          { nombre: "Office Suite", stock: "ok" },
+          { nombre: "Outlook / Email", stock: "ok" },
+          { nombre: "Teams / Comunicación", stock: "ok" },
+          { nombre: "Scanner / Digitalización", stock: "ok" },
+        ],
+      };
+
+      const EQUIPO_SUGERIDO = {
+        recepcion: {
+          label: "Laptop Básica",
+          spec: "RAM: 8GB, SSD 256GB, i5 o similar",
+          perfil: "Bajo requerimiento gráfico, fluidez en PMS y ofimática.",
+        },
+        contabilidad: {
+          label: "Laptop Media Gama",
+          spec: "RAM: 16GB, SSD 512GB, i7 o similar",
+          perfil: "Manejo de ERPs, Excel pesado y múltiples sesiones.",
+        },
+        rh: {
+          label: "Laptop Media Gama",
+          spec: "RAM: 16GB, SSD 512GB, i7",
+          perfil: "Nómina, ERPs y videoconferencias simultáneas.",
+        },
+        ti: {
+          label: "Laptop Alta Gama",
+          spec: "RAM: 32GB, SSD 1TB, i9 o AMD Ryzen 9",
+          perfil:
+            "Virtualización, soporte remoto, desarrollo y alto desempeño.",
+        },
+        operaciones: {
+          label: "Laptop Media Gama",
+          spec: "RAM: 16GB, SSD 512GB, i7",
+          perfil: "ERP + BI + modelos de proceso BizAgi.",
+        },
+        ventas: {
+          label: "Laptop Portátil",
+          spec: "RAM: 8GB, SSD 256GB, ultrabook",
+          perfil: "Movilidad, CRM, presentaciones.",
+        },
+        gerencia: {
+          label: "Laptop Premium / MacBook",
+          spec: "RAM: 16GB+, pantalla alta resolución",
+          perfil: "Productividad ejecutiva, videoconferencias, presentaciones.",
+        },
+        administrativo: {
+          label: "Laptop Básica o Desktop",
+          spec: "RAM: 8GB, SSD 256GB",
+          perfil: "Ofimática estándar.",
+        },
+      };
+
+      const INVENTARIO = [
+        {
+          ns: "SN-001-DL",
+          marca: "Dell",
+          modelo: "Latitude 5530",
+          ram: "16 GB",
+          rom: "512 GB SSD",
+          cpu: "Intel i7-1255U",
+          so: "Windows 11 Pro",
+          vida: 4,
+          asignado: "—",
+          estado: "disponible",
+          perfil: "contabilidad,rh,operaciones,gerencia",
+        },
+        {
+          ns: "SN-002-HP",
+          marca: "HP",
+          modelo: "EliteBook 840 G9",
+          ram: "16 GB",
+          rom: "512 GB SSD",
+          cpu: "Intel i7-1235U",
+          so: "Windows 11 Pro",
+          vida: 3,
+          asignado: "—",
+          estado: "disponible",
+          perfil: "contabilidad,rh,operaciones",
+        },
+        {
+          ns: "SN-003-LV",
+          marca: "Lenovo",
+          modelo: "ThinkPad E14 Gen 4",
+          ram: "8 GB",
+          rom: "256 GB SSD",
+          cpu: "Intel i5-1235U",
+          so: "Windows 11 Home",
+          vida: 4,
+          asignado: "—",
+          estado: "disponible",
+          perfil: "recepcion,administrativo,ventas",
+        },
+        {
+          ns: "SN-004-AP",
+          marca: "Apple",
+          modelo: 'MacBook Pro 14"',
+          ram: "32 GB",
+          rom: "1 TB SSD",
+          cpu: "Apple M2 Pro",
+          so: "macOS Sonoma",
+          vida: 5,
+          asignado: "Roberto Alvarado",
+          estado: "asignado",
+          perfil: "ti,gerencia",
+        },
+        {
+          ns: "SN-005-DL",
+          marca: "Dell",
+          modelo: "XPS 15 9530",
+          ram: "32 GB",
+          rom: "1 TB SSD",
+          cpu: "Intel i9-13900H",
+          so: "Windows 11 Pro",
+          vida: 2,
+          asignado: "Luis Pacheco",
+          estado: "asignado",
+          perfil: "ti,gerencia",
+        },
+        {
+          ns: "SN-006-LV",
+          marca: "Lenovo",
+          modelo: "IdeaPad Slim 5",
+          ram: "8 GB",
+          rom: "256 GB SSD",
+          cpu: "AMD Ryzen 5 5500U",
+          so: "Windows 11 Home",
+          vida: 4,
+          asignado: "—",
+          estado: "disponible",
+          perfil: "recepcion,administrativo,ventas",
+        },
+        {
+          ns: "SN-007-HP",
+          marca: "HP",
+          modelo: "Pavilion x360",
+          ram: "8 GB",
+          rom: "512 GB SSD",
+          cpu: "Intel i5-1235U",
+          so: "Windows 11 Home",
+          vida: 1,
+          asignado: "Sandra Reyes",
+          estado: "asignado",
+          perfil: "administrativo",
+        },
+      ];
+
+      let selectedEquip = null;
+      let currentColaborador = "";
+      let currentPuestoClave = "";
+
+      // ─────────────────────────────────────────────
+      //  NAV
+      // ─────────────────────────────────────────────
+      function showScreen(id) {
+        document
+          .querySelectorAll(".screen")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        document
+          .querySelectorAll(".nav-tab")
+          .forEach((t) => t.classList.remove("active"));
+        const map = {
+          "screen-rh": "tab-rh",
+          "screen-ti": "tab-ti",
+          "screen-equip": "tab-equip",
+        };
+        document.getElementById(map[id]).classList.add("active");
+        if (id === "screen-ti") renderInventario();
+      }
+
+      // ─────────────────────────────────────────────
+      //  HERRAMIENTAS
+      // ─────────────────────────────────────────────
+      function cargarHerramientas() {
+        const puesto = document.getElementById("rh-puesto").value;
+        const block = document.getElementById("tools-block");
+        const grid = document.getElementById("tools-grid");
+        if (!puesto) {
+          block.style.display = "none";
+          return;
+        }
+        block.style.display = "block";
+        const herrs = HERRAMIENTAS_POR_PUESTO[puesto] || [];
+        grid.innerHTML = "";
+        herrs.forEach((h) => {
+          const div = document.createElement("div");
+          div.className = `tool-item${h.stock !== "ok" ? " unavailable" : ""}`;
+          div.dataset.stock = h.stock;
+          div.dataset.nombre = h.nombre;
+          div.onclick = () => toggleTool(div);
+          const statusLabel =
+            h.stock === "ok"
+              ? `<span class="status-tag tag-available"><span class="status-dot ok"></span>Disponible</span>`
+              : h.stock === "low"
+              ? `<span class="status-tag tag-low"><span class="status-dot low"></span>Stock bajo</span>`
+              : `<span class="status-tag tag-unavailable"><span class="status-dot none"></span>Sin disponibilidad</span>`;
+          div.innerHTML = `<div class="tool-checkbox"></div><div class="tool-info"><div class="tool-name">${h.nombre}</div><div class="tool-status">${statusLabel}</div></div>`;
+          grid.appendChild(div);
+        });
+        updateSummary();
+      }
+
+      function toggleTool(el) {
+        el.classList.toggle("selected");
+        updateSummary();
+      }
+
+      function updateSummary() {
+        const items = document.querySelectorAll(".tool-item.selected");
+        let total = items.length,
+          ok = 0,
+          low = 0,
+          none = 0;
+        const noDisp = [];
+        items.forEach((i) => {
+          if (i.dataset.stock === "ok") ok++;
+          else if (i.dataset.stock === "low") low++;
+          else {
+            none++;
+            noDisp.push(i.dataset.nombre);
+          }
+        });
+        document.getElementById("sum-total").textContent = total;
+        document.getElementById("sum-ok").textContent = ok;
+        document.getElementById("sum-low").textContent = low;
+        document.getElementById("sum-none").textContent = none;
+
+        const warn = document.getElementById("tools-warning");
+        if (none > 0) {
+          warn.classList.add("show");
+          document.getElementById(
+            "tools-warning-text"
+          ).textContent = ` Las siguientes herramientas requieren adquisición: ${noDisp.join(
+            ", "
+          )}.`;
+        } else {
+          warn.classList.remove("show");
+        }
+      }
+
+      // ─────────────────────────────────────────────
+      //  SOFTWARE ADICIONAL
+      // ─────────────────────────────────────────────
+      function toggleSoftware(el, key) {
+        el.classList.toggle("selected");
+        if (el.classList.contains("selected")) {
+          el.querySelector(".chip-check").textContent = "✓";
+        } else {
+          el.querySelector(".chip-check").textContent = "";
+        }
+        const otroWrap = document.getElementById("otro-software-wrap");
+        const sel = [...document.querySelectorAll(".software-chip.selected")];
+        const hasOtro = sel.some((s) =>
+          s.getAttribute("onclick").includes("otro")
+        );
+        otroWrap.style.display = hasOtro ? "flex" : "none";
+      }
+
+      // ─────────────────────────────────────────────
+      //  ACTIONS RH
+      // ─────────────────────────────────────────────
+      function guardarSolicitud() {
+        const vac = document.getElementById("rh-vacante").value;
+        const emp = document.getElementById("rh-empresa").value;
+        const puesto = document.getElementById("rh-puesto").value;
+        if (!vac || !emp || !puesto) {
+          showToast("Completa los campos requeridos (*)", "info");
+          return;
+        }
+        showToast("Solicitud guardada exitosamente");
+      }
+
+      function enviarATI() {
+        const nombre = document.getElementById("rh-nombre").value;
+        const puesto = document.getElementById("rh-puesto").value;
+        if (!puesto) {
+          showToast("Selecciona el puesto antes de enviar", "info");
+          return;
+        }
+        showToast("Solicitud enviada al área de TI ✓");
+        document.getElementById("ti-badge").textContent =
+          (parseInt(document.getElementById("ti-badge").textContent) || 0) + 1;
+      }
+
+      function limpiarForm() {
+        [
+          "rh-vacante",
+          "rh-empresa",
+          "rh-puesto",
+          "rh-fecha",
+          "rh-nombre",
+          "rh-correo",
+          "rh-obs",
+        ].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el.tagName === "SELECT") el.selectedIndex = 0;
+          else el.value = "";
+        });
+        document.getElementById("tools-block").style.display = "none";
+        document.querySelectorAll(".software-chip").forEach((c) => {
+          c.classList.remove("selected");
+          c.querySelector(".chip-check").textContent = "";
+        });
+        document.getElementById("otro-software-wrap").style.display = "none";
+      }
+
+      // ─────────────────────────────────────────────
+      //  INVENTARIO
+      // ─────────────────────────────────────────────
+      function renderInventario() {
+        const tbody = document.getElementById("inventario-body");
+        tbody.innerHTML = "";
+        INVENTARIO.forEach((eq) => {
+          const estadoBadge =
+            eq.estado === "disponible"
+              ? `<span class="badge badge-green"><i class="fa-solid fa-circle-check"></i> Disponible</span>`
+              : `<span class="badge badge-amber"><i class="fa-solid fa-user"></i> Asignado</span>`;
+          const vidaColor =
+            eq.vida <= 1
+              ? "#f87171"
+              : eq.vida <= 2
+              ? "var(--amber)"
+              : "var(--green-light)";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+      <td class="mono" style="color:var(--text-muted);font-size:11px;">${eq.ns}</td>
+      <td><strong>${eq.marca}</strong> <span style="color:var(--text-secondary)">${eq.modelo}</span></td>
+      <td>${eq.ram}</td>
+      <td>${eq.rom}</td>
+      <td style="color:var(--text-secondary);font-size:12px;">${eq.cpu}</td>
+      <td style="font-size:12px;">${eq.so}</td>
+      <td><span style="color:${vidaColor};font-family:'DM Mono',monospace;font-weight:600;">${eq.vida} años</span></td>
+      <td style="font-size:12px;">${eq.asignado}</td>
+      <td>${estadoBadge}</td>
+      <td><button class="btn btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="editarEquipo('${eq.ns}')"><i class="fa-solid fa-pen"></i></button></td>`;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function editarEquipo(ns) {
+        const eq = INVENTARIO.find((e) => e.ns === ns);
+        if (!eq) return;
+        showScreen("screen-equip");
+        document.getElementById("eq-modelo").value = eq.modelo;
+        document.getElementById("eq-serie").value = eq.ns;
+        document.getElementById("eq-ram").value = eq.ram;
+        document.getElementById("eq-rom").value = eq.rom;
+        document.getElementById("eq-cpu").value = eq.cpu;
+        document.getElementById("eq-so").value = eq.so;
+        document.getElementById("eq-vida").value = eq.vida;
+        document.getElementById("eq-asignado").value =
+          eq.asignado === "—" ? "" : eq.asignado;
+        actualizarVida();
+      }
+
+      // ─────────────────────────────────────────────
+      //  MODAL ASIGNACIÓN
+      // ─────────────────────────────────────────────
+      function abrirAsignacion(nombre, puesto, clave) {
+        currentColaborador = nombre;
+        currentPuestoClave = clave;
+        document.getElementById("modal-nombre").textContent = nombre;
+        document.getElementById("modal-puesto").textContent = puesto;
+
+        const sug = EQUIPO_SUGERIDO[clave];
+        if (sug) {
+          document.getElementById(
+            "modal-sugerencia-texto"
+          ).innerHTML = `<strong>Equipo sugerido:</strong> ${sug.label} — ${sug.spec}<br><span style="color:var(--text-muted);font-size:12px;">${sug.perfil}</span>`;
+        }
+
+        // filter disponibles
+        const disponibles = INVENTARIO.filter((e) => e.estado === "disponible");
+        const list = document.getElementById("modal-equip-list");
+        list.innerHTML = "";
+        selectedEquip = null;
+
+        disponibles.forEach((eq) => {
+          const match = eq.perfil.includes(clave);
+          const row = document.createElement("div");
+          row.className = "equip-row";
+          row.dataset.ns = eq.ns;
+          row.innerHTML = `
+      <div class="equip-radio"></div>
+      <div class="equip-details">
+        <div class="equip-name">${eq.marca} ${eq.modelo} ${
+            match
+              ? '<span class="badge badge-blue" style="font-size:10px;padding:2px 6px;margin-left:6px;"><i class="fa-solid fa-star"></i> Recomendado</span>'
+              : ""
+          }</div>
+        <div class="equip-specs">${eq.cpu} · ${eq.ram} RAM · ${eq.rom} · ${
+            eq.so
+          } · Vida útil: ${eq.vida} años</div>
+      </div>`;
+          row.onclick = () => seleccionarEquipo(row, eq.ns);
+          list.appendChild(row);
+        });
+
+        // prefill fecha
+        const today = new Date().toISOString().slice(0, 10);
+        document.getElementById("modal-fecha").value = today;
+
+        document.getElementById("modal-asignacion").classList.add("open");
+      }
+
+      function seleccionarEquipo(row, ns) {
+        document
+          .querySelectorAll(".equip-row")
+          .forEach((r) => r.classList.remove("selected-equip"));
+        row.classList.add("selected-equip");
+        selectedEquip = ns;
+      }
+
+      function cerrarModal() {
+        document.getElementById("modal-asignacion").classList.remove("open");
+        selectedEquip = null;
+      }
+
+      function confirmarAsignacion() {
+        if (!selectedEquip) {
+          showToast("Selecciona un equipo antes de confirmar", "info");
+          return;
+        }
+        const eq = INVENTARIO.find((e) => e.ns === selectedEquip);
+        if (eq) {
+          eq.estado = "asignado";
+          eq.asignado = currentColaborador;
+        }
+        // mark solicitud done
+        const rows = document.querySelectorAll("#ti-solicitudes-body tr");
+        rows.forEach((r) => {
+          if (r.cells[1].textContent.trim() === currentColaborador) {
+            r.cells[6].innerHTML = `<span class="badge badge-green"><i class="fa-solid fa-circle-check"></i> Asignado</span>`;
+            r.cells[7].innerHTML = `<span style="color:var(--text-muted);font-size:12px;">Listo</span>`;
+          }
+        });
+        cerrarModal();
+        showToast(`Equipo ${selectedEquip} asignado a ${currentColaborador}`);
+        const badge = document.getElementById("ti-badge");
+        const cur = parseInt(badge.textContent) || 0;
+        if (cur > 0) badge.textContent = cur - 1;
+        renderInventario();
+      }
+
+      // ─────────────────────────────────────────────
+      //  SCREEN 3 — EQUIPO
+      // ─────────────────────────────────────────────
+      function actualizarVida() {
+        const val = parseInt(document.getElementById("eq-vida").value) || 0;
+        const wrap = document.getElementById("vida-bar-wrap");
+        const fill = document.getElementById("vida-bar-fill");
+        const label = document.getElementById("vida-label");
+        if (val > 0) {
+          wrap.style.display = "flex";
+          const pct = Math.min((val / 7) * 100, 100);
+          fill.style.width = pct + "%";
+          fill.style.background =
+            val <= 1
+              ? "var(--red)"
+              : val <= 2
+              ? "var(--amber)"
+              : "var(--green)";
+          label.textContent = val + " año" + (val !== 1 ? "s" : "");
+        } else {
+          wrap.style.display = "none";
+        }
+      }
+
+      function togglePassword() {
+        const inp = document.getElementById("eq-pass");
+        const icon = document.getElementById("pass-icon");
+        if (inp.type === "password") {
+          inp.type = "text";
+          icon.className = "fa-solid fa-eye-slash";
+        } else {
+          inp.type = "password";
+          icon.className = "fa-solid fa-eye";
+        }
+      }
+
+      function guardarEquipo() {
+        const marca = document.getElementById("eq-marca").value;
+        const modelo = document.getElementById("eq-modelo").value;
+        const serie = document.getElementById("eq-serie").value;
+        if (!marca || !modelo || !serie) {
+          showToast("Completa los campos requeridos (*)", "info");
+          return;
+        }
+        showToast("Equipo guardado en inventario ✓");
+        setTimeout(() => showScreen("screen-ti"), 1200);
+      }
+
+      function limpiarEquipo() {
+        [
+          "eq-marca",
+          "eq-modelo",
+          "eq-serie",
+          "eq-fecha-compra",
+          "eq-empresa",
+          "eq-so",
+          "eq-cpu",
+          "eq-ram",
+          "eq-rom",
+          "eq-gpu",
+          "eq-vida",
+          "eq-estado",
+          "eq-pass",
+          "eq-asignado",
+          "eq-fecha-asignacion",
+          "eq-notas",
+        ].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (el.tagName === "SELECT") el.selectedIndex = 0;
+          else el.value = "";
+        });
+        document.getElementById("vida-bar-wrap").style.display = "none";
+      }
+
+      // ─────────────────────────────────────────────
+      //  TOAST
+      // ─────────────────────────────────────────────
+      function showToast(msg, type = "success") {
+        const t = document.getElementById("toast");
+        const icon = t.querySelector("i");
+        icon.className =
+          type === "info"
+            ? "fa-solid fa-circle-info"
+            : "fa-solid fa-circle-check";
+        t.className = `toast ${type}`;
+        document.getElementById("toast-msg").textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 3200);
+      }
+
+      // ─────────────────────────────────────────────
+      //  INIT
+      // ─────────────────────────────────────────────
+      renderInventario();
+      // Set today default
+      document.getElementById("rh-fecha").value = new Date()
+        .toISOString()
+        .slice(0, 10);
+    </script>
+  </body>
+</html>
